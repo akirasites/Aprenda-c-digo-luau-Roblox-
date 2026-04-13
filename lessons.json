@@ -3,17 +3,17 @@
     "phases": [
       {
         "id": 1,
-        "title": "Fundamentos",
-        "icon": "⚡",
+        "title": "Primeiros Passos",
+        "icon": "🌱",
         "lessons": [
           {
             "id": "scripts",
-            "title": "Scripts no Roblox",
-            "content": "No Roblox Studio existem 3 tipos de script:<br><br><b>Script</b> — roda no servidor. Controla lógica do jogo, dados, física.<br><b>LocalScript</b> — roda no cliente (jogador). Controla UI, input, câmera.<br><b>ModuleScript</b> — biblioteca reutilizável. Importado via <code>require()</code>.",
-            "code": "-- Script (server)\nlocal Players = game:GetService(\"Players\")\nPlayers.PlayerAdded:Connect(function(player)\n    print(player.Name .. \" entrou no jogo!\")\nend)\n\n-- LocalScript (client)\nlocal player = game.Players.LocalPlayer\nprint(\"Olá, \" .. player.Name)\n\n-- ModuleScript\nlocal Modulo = {}\nfunction Modulo.saudacao(nome)\n    return \"Olá, \" .. nome\nend\nreturn Modulo",
+            "title": "Script, LocalScript, ModuleScript",
+            "content": "No Roblox Studio existem 3 tipos de script:<br><br><b>Script</b> — roda no servidor. Controla lógica, dados, física.<br><b>LocalScript</b> — roda no cliente (jogador). Controla UI, input, câmera.<br><b>ModuleScript</b> — biblioteca reutilizável, importada via <code>require()</code>.",
+            "code": "-- Script (server)\nlocal Players = game:GetService(\"Players\")\nPlayers.PlayerAdded:Connect(function(player)\n    print(player.Name .. \" entrou!\")\nend)\n\n-- LocalScript (client)\nlocal player = game.Players.LocalPlayer\nprint(\"Olá, \" .. player.Name)\n\n-- ModuleScript\nlocal Modulo = {}\nfunction Modulo.saudar(nome)\n    return \"Olá, \" .. nome\nend\nreturn Modulo",
             "challenge": {
               "type": "multiple",
-              "question": "Qual tipo de script roda apenas no computador do jogador?",
+              "question": "Qual script roda apenas no computador do jogador?",
               "options": ["Script", "LocalScript", "ModuleScript", "ServerScript"],
               "answer": 1,
               "explanation": "LocalScript roda no cliente (dispositivo do jogador), usado para UI e input."
@@ -21,9 +21,9 @@
           },
           {
             "id": "variables",
-            "title": "Variáveis",
-            "content": "Variáveis guardam valores. Em Luau usamos <code>local</code> para variáveis locais (preferido) ou sem <code>local</code> para globais (evite!).<br><br>Tipos básicos: <b>number</b>, <b>string</b>, <b>boolean</b>, <b>nil</b>.",
-            "code": "-- Declarando variáveis\nlocal nome = \"Steve\"        -- string\nlocal idade = 16            -- number\nlocal ativo = true          -- boolean\nlocal vazio = nil           -- nil (sem valor)\n\n-- Concatenação de strings\nlocal frase = \"Olá, \" .. nome .. \"! Você tem \" .. idade .. \" anos.\"\nprint(frase) -- Olá, Steve! Você tem 16 anos.\n\n-- Operações numéricas\nlocal soma = 10 + 5     -- 15\nlocal resto = 10 % 3    -- 1\nlocal potencia = 2^8    -- 256",
+            "title": "Variáveis e Tipos",
+            "content": "Variáveis guardam valores. Use <code>local</code> sempre que possível — variáveis globais poluem o ambiente e são mais lentas.<br><br>Tipos básicos: <b>number</b>, <b>string</b>, <b>boolean</b>, <b>nil</b>, <b>table</b>, <b>function</b>.",
+            "code": "-- Tipos básicos\nlocal nome   = \"Steve\"   -- string\nlocal vida   = 100       -- number\nlocal ativo  = true      -- boolean\nlocal vazio  = nil       -- nil\n\n-- Concatenação\nlocal msg = \"Olá, \" .. nome .. \"! Vida: \" .. vida\nprint(msg)\n\n-- Operações numéricas\nlocal soma   = 10 + 5   -- 15\nlocal resto  = 10 % 3   -- 1\nlocal power  = 2 ^ 8    -- 256\nlocal intDiv = 7 // 2   -- 3 (divisão inteira)\n\n-- Múltipla atribuição\nlocal x, y, z = 1, 2, 3\nprint(x, y, z) -- 1 2 3",
             "challenge": {
               "type": "fill",
               "question": "Qual é o resultado de: <code>local x = 5<br>print(x + 2)</code>",
@@ -32,94 +32,272 @@
             }
           },
           {
-            "id": "functions",
-            "title": "Funções",
-            "content": "Funções são blocos de código reutilizáveis. Podem receber <b>parâmetros</b> e retornar <b>valores</b>.",
-            "code": "-- Função simples\nlocal function saudar(nome)\n    print(\"Olá, \" .. nome .. \"!\")\nend\nsaudar(\"Roblox\") -- Olá, Roblox!\n\n-- Função com retorno\nlocal function somar(a, b)\n    return a + b\nend\nlocal resultado = somar(3, 7)\nprint(resultado) -- 10\n\n-- Função anônima (lambda)\nlocal multiplicar = function(a, b)\n    return a * b\nend\nprint(multiplicar(4, 5)) -- 20",
+            "id": "conditionals",
+            "title": "Condicionais (if/else)",
+            "content": "Condicionais executam código apenas quando uma condição é verdadeira. Em Luau usamos <code>if</code>, <code>elseif</code> e <code>else</code>.",
+            "code": "local pontos = 85\n\nif pontos >= 90 then\n    print(\"S — Perfeito!\")\nelseif pontos >= 70 then\n    print(\"A — Ótimo!\")\nelseif pontos >= 50 then\n    print(\"B — Bom\")\nelse\n    print(\"Reprovado\")\nend\n\n-- Operadores de comparação:\n-- ==  igual       ~=  diferente\n-- >   maior       <   menor\n-- >=  maior/igual <=  menor/igual\n\n-- Operadores lógicos\nlocal admin = true\nlocal vip = false\nif admin and not vip then\n    print(\"Admin sem VIP\")\nend",
             "challenge": {
-              "type": "fix",
-              "question": "Corrija o erro neste código:",
-              "broken": "local function dobrar(n)\n    return n * 2\nend\nprint(dobrar) -- faltando algo!",
-              "answer": "dobrar(5)",
-              "explanation": "Precisa chamar a função com um argumento: dobrar(5)"
+              "type": "multiple",
+              "question": "Como se escreve 'diferente de' em Luau?",
+              "options": ["!=", "<>", "~=", "not="],
+              "answer": 2,
+              "explanation": "Em Lua/Luau, 'diferente de' é escrito com ~= (til + igual)."
             }
           },
           {
-            "id": "events",
-            "title": "Eventos",
-            "content": "Eventos permitem reagir a ações do jogo. Usamos <code>:Connect()</code> para escutar eventos.",
-            "code": "-- Evento de clique em botão GUI\nlocal botao = script.Parent -- o botão\nbotao.MouseButton1Click:Connect(function()\n    print(\"Botão clicado!\")\nend)\n\n-- Evento de toque (mobile)\nbotao.TouchTap:Connect(function()\n    print(\"Tela tocada!\")\nend)\n\n-- Evento com parâmetros\nlocal Players = game:GetService(\"Players\")\nPlayers.PlayerAdded:Connect(function(player)\n    print(player.Name .. \" entrou!\")\n    player.CharacterAdded:Connect(function(char)\n        print(\"Personagem carregado!\")\n    end)\nend)",
+            "id": "functions",
+            "title": "Funções",
+            "content": "Funções são blocos de código reutilizáveis. Podem receber <b>parâmetros</b> e retornar <b>valores</b>. Em Luau podem retornar múltiplos valores!",
+            "code": "-- Função simples\nlocal function saudar(nome)\n    print(\"Olá, \" .. nome .. \"!\")\nend\nsaudar(\"Roblox\")\n\n-- Com retorno\nlocal function somar(a, b)\n    return a + b\nend\nprint(somar(3, 7)) -- 10\n\n-- Múltiplos retornos\nlocal function minMax(a, b)\n    return math.min(a, b), math.max(a, b)\nend\nlocal min, max = minMax(5, 3)\nprint(min, max) -- 3  5\n\n-- Função variádica (...)\nlocal function somaTotal(...)\n    local total = 0\n    for _, v in {...} do total += v end\n    return total\nend\nprint(somaTotal(1,2,3,4,5)) -- 15",
             "challenge": {
-              "type": "multiple",
-              "question": "Qual método usamos para escutar um evento no Roblox?",
-              "options": [":Listen()", ":Connect()", ":Subscribe()", ":On()"],
-              "answer": 1,
-              "explanation": ":Connect() é o método padrão para conectar funções a eventos no Roblox."
+              "type": "fix",
+              "question": "Corrija o erro neste código:",
+              "broken": "local function dobrar(n)\n    return n * 2\nend\nprint(dobrar) -- erro!",
+              "answer": "dobrar(5)",
+              "explanation": "Precisa chamar a função com argumento: print(dobrar(5))"
+            }
+          },
+          {
+            "id": "loops",
+            "title": "Loops (for, while, repeat)",
+            "content": "Loops repetem código. Luau tem 3 tipos: <code>for</code> numérico, <code>for in</code> para iterar tabelas, e <code>while</code>.",
+            "code": "-- For numérico\nfor i = 1, 5 do\n    print(i) -- 1 2 3 4 5\nend\n\n-- For com passo negativo\nfor i = 10, 1, -2 do\n    print(i) -- 10 8 6 4 2\nend\n\n-- For in (tabela/array)\nlocal frutas = {\"maçã\", \"banana\", \"uva\"}\nfor idx, fruta in ipairs(frutas) do\n    print(idx, fruta)\nend\n\n-- While\nlocal n = 1\nwhile n <= 5 do\n    print(n)\n    n += 1\nend\n\n-- Repeat until (executa pelo menos 1x)\nrepeat\n    print(\"rodando\")\n    n -= 1\nuntil n <= 0",
+            "challenge": {
+              "type": "fill",
+              "question": "Quantas vezes esse loop executa? <code>for i = 1, 10, 2 do ... end</code>",
+              "answer": "5",
+              "explanation": "i assume: 1, 3, 5, 7, 9 → 5 iterações (passo 2)."
             }
           }
         ]
       },
       {
         "id": 2,
-        "title": "Intermediário",
-        "icon": "🔥",
+        "title": "Tabelas e Dados",
+        "icon": "📦",
         "lessons": [
           {
-            "id": "remotes",
-            "title": "RemoteEvent & RemoteFunction",
-            "content": "Para comunicação entre <b>servidor</b> e <b>cliente</b> usamos Remotes. Ficam na pasta <code>ReplicatedStorage</code>.<br><br><b>RemoteEvent</b> — comunicação unidirecional (dispara e esquece)<br><b>RemoteFunction</b> — comunicação bidirecional (espera resposta)",
-            "code": "-- RemoteEvent: Server → Client\n-- No Script (servidor):\nlocal RE = game.ReplicatedStorage.MeuEvento\nRE:FireClient(player, \"mensagem\", 100)\n\n-- No LocalScript (cliente):\nRE.OnClientEvent:Connect(function(msg, valor)\n    print(msg, valor)\nend)\n\n-- RemoteFunction: Client → Server (com retorno)\n-- No LocalScript:\nlocal RF = game.ReplicatedStorage.MinhaFuncao\nlocal resultado = RF:InvokeServer(\"dados\")\nprint(resultado)\n\n-- No Script:\nRF.OnServerInvoke = function(player, dados)\n    return \"Recebi: \" .. dados\nend",
+            "id": "tables",
+            "title": "Tabelas (Arrays e Dicionários)",
+            "content": "Tabelas são a estrutura de dados universal do Luau. Funcionam como arrays, dicionários e objetos ao mesmo tempo.",
+            "code": "-- Array (índice numérico, começa em 1!)\nlocal itens = {\"espada\", \"escudo\", \"poção\"}\nprint(itens[1]) -- \"espada\"\nprint(#itens)   -- 3\n\ntable.insert(itens, \"arco\")\ntable.remove(itens, 2)\n\n-- Dicionário (chave-valor)\nlocal jogador = {\n    nome  = \"Steve\",\n    nivel = 10,\n    vivo  = true\n}\nprint(jogador.nome)     -- Steve\nprint(jogador[\"nivel\"]) -- 10\njogador.xp = 500        -- adicionar campo\n\n-- Tabela aninhada\nlocal mapa = {\n    {1, 0, 1},\n    {0, 1, 0},\n}\nprint(mapa[1][3]) -- 1",
             "challenge": {
               "type": "multiple",
-              "question": "Onde devem ficar RemoteEvents e RemoteFunctions?",
-              "options": ["ServerStorage", "Workspace", "ReplicatedStorage", "StarterGui"],
-              "answer": 2,
-              "explanation": "ReplicatedStorage é acessível tanto pelo servidor quanto pelo cliente."
+              "question": "Em Luau, qual é o índice do primeiro elemento de um array?",
+              "options": ["0", "1", "-1", "Qualquer um"],
+              "answer": 1,
+              "explanation": "Em Lua/Luau, arrays começam no índice 1 (diferente de C, Java, Python)."
             }
           },
           {
-            "id": "values",
-            "title": "Values (IntValue, StringValue...)",
-            "content": "Values são objetos que guardam dados simples e podem ser replicados automaticamente entre servidor e clientes.",
-            "code": "-- Criando uma IntValue\nlocal moedas = Instance.new(\"IntValue\")\nmoedas.Name = \"Moedas\"\nmoedas.Value = 0\nmoedas.Parent = player -- dentro do jogador\n\n-- Lendo o valor\nprint(player.Moedas.Value) -- 0\n\n-- Alterando\nplayer.Moedas.Value = player.Moedas.Value + 50\n\n-- Detectando mudanças\nplayer.Moedas.Changed:Connect(function(novoValor)\n    print(\"Moedas agora: \" .. novoValor)\nend)\n\n-- Tipos disponíveis:\n-- IntValue, NumberValue, StringValue,\n-- BoolValue, Vector3Value, CFrameValue",
+            "id": "strings",
+            "title": "Manipulação de Strings",
+            "content": "Luau tem uma biblioteca <code>string</code> poderosa com funções de busca, substituição e formatação.",
+            "code": "local s = \"Hello, Roblox!\"\n\nprint(#s)                       -- 14\nprint(string.upper(s))          -- HELLO, ROBLOX!\nprint(string.lower(s))          -- hello, roblox!\nprint(string.sub(s, 1, 5))      -- Hello\nprint(string.find(s, \"Roblox\")) -- 8  13\nprint(string.rep(\"ha\", 3))      -- hahaha\nprint(string.reverse(\"abc\"))    -- cba\n\n-- Substituição\nlocal novo = string.gsub(s, \"Roblox\", \"Luau\")\nprint(novo) -- Hello, Luau!\n\n-- Formatação\nlocal f = string.format(\n    \"Jogador %s: %d pts (%.1f%%)\",\n    \"Steve\", 1000, 75.5\n)\nprint(f)",
             "challenge": {
               "type": "fill",
-              "question": "Qual evento detecta quando um Value muda?",
-              "answer": "Changed",
-              "explanation": "O evento .Changed dispara toda vez que o valor é alterado."
+              "question": "O que retorna: <code>string.upper(\"luau\")</code>",
+              "answer": "LUAU",
+              "explanation": "string.upper() converte todos os caracteres para maiúsculas."
             }
           },
           {
-            "id": "gui",
-            "title": "GUI no Roblox",
-            "content": "GUI (Interface Gráfica) é criada com ScreenGui dentro de StarterGui. Os componentes principais são Frame, TextLabel, TextButton e ImageLabel.",
-            "code": "-- Criando GUI via código\nlocal Players = game:GetService(\"Players\")\nlocal player = Players.LocalPlayer\nlocal playerGui = player:WaitForChild(\"PlayerGui\")\n\nlocal screenGui = Instance.new(\"ScreenGui\")\nscreenGui.Parent = playerGui\n\nlocal frame = Instance.new(\"Frame\")\nframe.Size = UDim2.new(0, 200, 0, 100)\nframe.Position = UDim2.new(0.5, -100, 0.5, -50)\nframe.BackgroundColor3 = Color3.fromRGB(30, 30, 50)\nframe.Parent = screenGui\n\nlocal label = Instance.new(\"TextLabel\")\nlabel.Text = \"Olá, Roblox!\"\nlabel.Size = UDim2.new(1, 0, 1, 0)\nlabel.TextColor3 = Color3.fromRGB(255, 255, 255)\nlabel.BackgroundTransparency = 1\nlabel.Parent = frame",
+            "id": "events",
+            "title": "Eventos",
+            "content": "Eventos permitem reagir a ações sem precisar verificar a todo frame. Usamos <code>:Connect()</code> para escutar e guardamos a conexão para poder desconectar depois.",
+            "code": "-- Evento básico\nlocal btn = script.Parent\nbtn.MouseButton1Click:Connect(function()\n    print(\"Clicado!\")\nend)\n\n-- Guardar conexão para desconectar\nlocal conn = game.Players.PlayerAdded:Connect(function(p)\n    print(p.Name .. \" entrou\")\nend)\n-- Parar de escutar:\n-- conn:Disconnect()\n\n-- Evento com delta time\nlocal RunService = game:GetService(\"RunService\")\nlocal acumulado = 0\nRunService.Heartbeat:Connect(function(dt)\n    acumulado += dt\n    if acumulado >= 1 then\n        print(\"1 segundo!\")\n        acumulado = 0\n    end\nend)",
             "challenge": {
               "type": "multiple",
-              "question": "Onde ficam as GUIs que aparecem para o jogador?",
-              "options": ["Workspace", "ServerStorage", "StarterGui", "ReplicatedStorage"],
+              "question": "Como parar de escutar um evento no Roblox?",
+              "options": [":Stop()", ":Remove()", ":Disconnect()", ":Cancel()"],
               "answer": 2,
-              "explanation": "StarterGui é copiado para o PlayerGui de cada jogador ao entrar."
+              "explanation": ":Disconnect() desconecta a função do evento e para de escutá-lo."
+            }
+          },
+          {
+            "id": "oop",
+            "title": "Orientação a Objetos (OOP)",
+            "content": "Luau não tem classes nativas, mas simula OOP com tabelas e metatables. É o padrão usado em libs como WindUI e Rayfield.",
+            "code": "-- Criando uma \"classe\"\nlocal Personagem = {}\nPersonagem.__index = Personagem\n\nfunction Personagem.new(nome, vida)\n    local self = setmetatable({}, Personagem)\n    self.nome = nome\n    self.vida = vida\n    return self\nend\n\nfunction Personagem:receberDano(dano)\n    self.vida = math.max(0, self.vida - dano)\n    if self.vida <= 0 then\n        print(self.nome .. \" morreu!\")\n    end\nend\n\nfunction Personagem:curar(qtd)\n    self.vida = math.min(100, self.vida + qtd)\nend\n\n-- Uso\nlocal heroi = Personagem.new(\"Steve\", 100)\nheroi:receberDano(30)\nprint(heroi.vida) -- 70\nheroi:curar(20)\nprint(heroi.vida) -- 90",
+            "challenge": {
+              "type": "multiple",
+              "question": "O que o __index no setmetatable faz?",
+              "options": [
+                "Copia todos os campos para a tabela nova",
+                "Faz a tabela herdar métodos via lookup chain",
+                "Cria uma cópia profunda",
+                "Registra a tabela no servidor"
+              ],
+              "answer": 1,
+              "explanation": "__index faz a tabela procurar campos ausentes em Personagem, simulando herança de métodos."
             }
           }
         ]
       },
       {
         "id": 3,
-        "title": "Estrutura de Jogo",
+        "title": "Roblox API",
+        "icon": "⚡",
+        "lessons": [
+          {
+            "id": "remotes",
+            "title": "RemoteEvent & RemoteFunction",
+            "content": "Comunicação entre <b>servidor</b> e <b>cliente</b> usa Remotes na <code>ReplicatedStorage</code>.<br><br><b>RemoteEvent</b> — dispara e esquece<br><b>RemoteFunction</b> — espera resposta",
+            "code": "-- RemoteEvent: Client → Server\n-- LocalScript:\nlocal RE = game.ReplicatedStorage.Remotes.ComprarItem\nRE:FireServer(\"espada\", 100)\n\n-- Script (servidor):\nRE.OnServerEvent:Connect(function(player, item, preco)\n    print(player.Name .. \" quer: \" .. item)\n    -- SEMPRE validar no servidor!\nend)\n\n-- Server → Todos os clientes:\nRE:FireAllClients(\"Evento global!\")\n\n-- RemoteFunction (com retorno)\n-- LocalScript:\nlocal RF = game.ReplicatedStorage.Remotes.GetDados\nlocal dados = RF:InvokeServer()\nprint(dados.nivel)\n\n-- Script:\nRF.OnServerInvoke = function(player)\n    return { nivel = 10, xp = 500 }\nend",
+            "challenge": {
+              "type": "multiple",
+              "question": "Onde devem ficar RemoteEvents para serem acessíveis por ambos os lados?",
+              "options": ["ServerStorage", "Workspace", "ReplicatedStorage", "StarterGui"],
+              "answer": 2,
+              "explanation": "ReplicatedStorage é replicado para todos os clientes e acessível pelo servidor."
+            }
+          },
+          {
+            "id": "tween",
+            "title": "TweenService — Animações",
+            "content": "<b>TweenService</b> cria animações suaves entre valores. Usado para mover peças, animar GUI, mudar cores e muito mais.",
+            "code": "local TweenService = game:GetService(\"TweenService\")\n\nlocal part = workspace.Plataforma\nlocal info = TweenInfo.new(\n    2,                          -- duração (s)\n    Enum.EasingStyle.Quad,      -- curva\n    Enum.EasingDirection.Out,   -- direção\n    -1,                         -- repetições (-1=infinito)\n    true                        -- reverter (pingpong)\n)\n\nlocal tween = TweenService:Create(part, info, {\n    Position = Vector3.new(0, 20, 0),\n    Color    = Color3.fromRGB(255, 0, 0)\n})\ntween:Play()\n\ntween.Completed:Connect(function(state)\n    print(\"Concluído:\", tostring(state))\nend)\n\n-- Controles:\n-- tween:Pause()  → pausar\n-- tween:Cancel() → cancelar",
+            "challenge": {
+              "type": "multiple",
+              "question": "O que significa repetições = -1 no TweenInfo?",
+              "options": ["Erro, valor inválido", "Roda 1 vez", "Roda infinitamente", "Roda ao contrário"],
+              "answer": 2,
+              "explanation": "Repetições = -1 é loop infinito no TweenService."
+            }
+          },
+          {
+            "id": "gui",
+            "title": "GUI — Interface do Jogador",
+            "content": "GUI é criada no <code>StarterGui</code> (copiado para PlayerGui). Principais componentes: Frame, TextLabel, TextButton, ImageLabel.",
+            "code": "-- Criando GUI via código (LocalScript)\nlocal Players = game:GetService(\"Players\")\nlocal playerGui = Players.LocalPlayer:WaitForChild(\"PlayerGui\")\n\nlocal screen = Instance.new(\"ScreenGui\")\nscreen.ResetOnSpawn = false\nscreen.Parent = playerGui\n\nlocal frame = Instance.new(\"Frame\")\nframe.Size = UDim2.new(0, 240, 0, 80)\nframe.Position = UDim2.new(0.5, -120, 0, 16)\nframe.BackgroundColor3 = Color3.fromRGB(15, 20, 40)\nframe.BorderSizePixel = 0\nframe.Parent = screen\n\n-- Cantos arredondados\nInstance.new(\"UICorner\", frame).CornerRadius = UDim.new(0, 10)\n\n-- Label de vida\nlocal label = Instance.new(\"TextLabel\")\nlabel.Text = \"❤️ 100\"\nlabel.Size = UDim2.new(1, 0, 1, 0)\nlabel.TextColor3 = Color3.new(1,1,1)\nlabel.BackgroundTransparency = 1\nlabel.Font = Enum.Font.GothamBold\nlabel.TextSize = 18\nlabel.Parent = frame",
+            "challenge": {
+              "type": "multiple",
+              "question": "Onde ficam as GUIs ativas do jogador durante o jogo?",
+              "options": ["StarterGui", "PlayerGui", "ReplicatedStorage", "ServerStorage"],
+              "answer": 1,
+              "explanation": "Roblox copia StarterGui para PlayerGui de cada jogador. PlayerGui é onde as GUIs realmente vivem."
+            }
+          },
+          {
+            "id": "values",
+            "title": "Values (IntValue, StringValue...)",
+            "content": "Values são objetos que guardam dados simples e se replicam automaticamente para os clientes quando alterados no servidor.",
+            "code": "-- Criar IntValue no jogador (servidor)\nlocal moedas = Instance.new(\"IntValue\")\nmoedas.Name = \"Moedas\"\nmoedas.Value = 0\nmoedas.Parent = player\n\n-- Ler e alterar\nprint(player.Moedas.Value) -- 0\nplayer.Moedas.Value += 50  -- += é exclusivo do Luau!\n\n-- Detectar mudanças (funciona no cliente também)\nplayer.Moedas.Changed:Connect(function(novo)\n    print(\"Moedas: \" .. novo)\nend)\n\n-- Tipos disponíveis:\n-- IntValue      → inteiro\n-- NumberValue   → decimal\n-- StringValue   → texto\n-- BoolValue     → true/false\n-- Vector3Value  → posição 3D\n-- CFrameValue   → orientação 3D\n-- ObjectValue   → referência a objeto",
+            "challenge": {
+              "type": "fill",
+              "question": "Qual evento de um Value detecta quando ele é alterado?",
+              "answer": "Changed",
+              "explanation": ".Changed dispara toda vez que .Value é modificado."
+            }
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "title": "Sistemas Avançados",
+        "icon": "🔥",
+        "lessons": [
+          {
+            "id": "datastore",
+            "title": "DataStore — Salvar Dados",
+            "content": "<b>DataStoreService</b> salva dados entre sessões. Sempre use <code>pcall</code> para proteger contra falhas de rede!",
+            "code": "local DSS = game:GetService(\"DataStoreService\")\nlocal Players = game:GetService(\"Players\")\nlocal db = DSS:GetDataStore(\"JogadorDB_v1\")\n\nPlayers.PlayerAdded:Connect(function(player)\n    local key = \"uid_\" .. player.UserId\n    local ok, dados = pcall(db.GetAsync, db, key)\n\n    if ok and dados then\n        player.leaderstats.Moedas.Value = dados.moedas or 0\n    end\nend)\n\nPlayers.PlayerRemoving:Connect(function(player)\n    local key = \"uid_\" .. player.UserId\n    local ok, err = pcall(db.SetAsync, db, key, {\n        moedas = player.leaderstats.Moedas.Value,\n        nivel  = player.leaderstats.Nivel.Value\n    })\n    if not ok then warn(\"Erro ao salvar: \" .. err) end\nend)",
+            "challenge": {
+              "type": "multiple",
+              "question": "Por que sempre usar pcall ao acessar DataStore?",
+              "options": [
+                "Para deixar o código mais rápido",
+                "É obrigatório pela API",
+                "Para capturar erros sem travar o script (rede, rate limit)",
+                "Para esconder a chave do DataStore"
+              ],
+              "answer": 2,
+              "explanation": "DataStore pode falhar por problemas de rede ou rate limit. pcall impede que o erro trave todo o script."
+            }
+          },
+          {
+            "id": "raycasting",
+            "title": "Raycasting",
+            "content": "Raycasting projeta um raio invisível no 3D e detecta colisões. Usado para tiros, linha de visão, detecção de chão e muito mais.",
+            "code": "local function verificarVisao(origem, destino)\n    local params = RaycastParams.new()\n    params.FilterType = Enum.RaycastFilterType.Exclude\n    params.FilterDescendantsInstances = {\n        game.Players.LocalPlayer.Character\n    }\n\n    local direcao = (destino - origem).Unit * 500\n    local result = workspace:Raycast(origem, direcao, params)\n\n    if result then\n        local parte = result.Instance\n        local char = parte:FindFirstAncestorOfClass(\"Model\")\n        local player = game.Players:GetPlayerFromCharacter(char)\n        if player then\n            return true, player\n        end\n        return false, nil\n    end\n    return true, nil\nend",
+            "challenge": {
+              "type": "multiple",
+              "question": "O que RaycastResult.Instance retorna?",
+              "options": [
+                "O jogador mais próximo",
+                "A primeira BasePart que o raio colidiu",
+                "A posição onde parou",
+                "O vetor normal da superfície"
+              ],
+              "answer": 1,
+              "explanation": "result.Instance é a BasePart atingida. result.Position é onde colidiu."
+            }
+          },
+          {
+            "id": "pathfinding",
+            "title": "PathfindingService — IA",
+            "content": "<b>PathfindingService</b> calcula rotas para NPCs navegarem desviando de obstáculos automaticamente.",
+            "code": "local PFS = game:GetService(\"PathfindingService\")\nlocal npc = workspace.NPC\nlocal hrp = npc.HumanoidRootPart\nlocal hum = npc.Humanoid\n\nlocal function moverPara(destino)\n    local path = PFS:CreatePath({\n        AgentHeight = 5,\n        AgentRadius = 2,\n        AgentCanJump = true\n    })\n\n    local ok = pcall(function()\n        path:ComputeAsync(hrp.Position, destino)\n    end)\n\n    if ok and path.Status == Enum.PathStatus.Success then\n        for _, wp in ipairs(path:GetWaypoints()) do\n            if wp.Action == Enum.PathWaypointAction.Jump then\n                hum.Jump = true\n            end\n            hum:MoveTo(wp.Position)\n            hum.MoveToFinished:Wait()\n        end\n    end\nend\n\nmoverPara(workspace.Alvo.Position)",
+            "challenge": {
+              "type": "fill",
+              "question": "Qual método calcula a rota no PathfindingService?",
+              "answer": "ComputeAsync",
+              "explanation": "path:ComputeAsync(inicio, destino) calcula a rota. Sempre use pcall pois pode falhar."
+            }
+          },
+          {
+            "id": "structure",
+            "title": "Arquitetura de Jogo Completo",
+            "content": "Um jogo Roblox profissional segue uma arquitetura bem definida com separação clara de responsabilidades entre servidor e cliente.",
+            "code": "-- Estrutura de pastas recomendada:\n--\n-- ServerScriptService/\n--   GameManager  (Script)  → controla rounds\n--   PlayerManager(Script)  → lida com jogadores\n--   DataManager  (Script)  → salva/carrega dados\n--\n-- ReplicatedStorage/\n--   Remotes/               → todos RemoteEvents\n--   Modules/               → ModuleScripts\n--     Config               → configurações globais\n--     Utils                → funções utilitárias\n--\n-- StarterPlayerScripts/\n--   MainClient (LocalScript)\n--\n-- StarterGui/\n--   HUD, Shop, DeathScreen\n\n-- Config.lua (ModuleScript)\nlocal Config = {\n    ROUND_TIME   = 180,\n    MAX_PLAYERS  = 12,\n    MAP_ROTATION = {\"Arena\", \"Floresta\", \"Cidade\"}\n}\nreturn Config",
+            "challenge": {
+              "type": "multiple",
+              "question": "Por que módulos utilitários ficam em ReplicatedStorage?",
+              "options": [
+                "É mais rápido que ServerScriptService",
+                "Para que servidor e cliente possam require() o mesmo módulo",
+                "ModuleScripts só funcionam lá",
+                "Para facilitar acesso de exploits"
+              ],
+              "answer": 1,
+              "explanation": "ReplicatedStorage é replicado para todos. Assim o mesmo módulo serve para Scripts (servidor) e LocalScripts (cliente)."
+            }
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "title": "Projeto Final",
         "icon": "🏆",
         "lessons": [
           {
-            "id": "structure",
-            "title": "Estrutura de um Jogo",
-            "content": "Um jogo Roblox bem estruturado segue uma organização clara de pastas e responsabilidades.",
-            "code": "-- Estrutura recomendada:\n-- Workspace/         → mapa, partes físicas\n-- ServerStorage/     → assets do servidor (não replicados)\n-- ReplicatedStorage/ → assets compartilhados\n--   └ Remotes/       → RemoteEvents e Functions\n--   └ Modules/       → ModuleScripts utilitários\n-- StarterGui/        → interfaces do jogador\n-- StarterPlayerScripts/ → LocalScripts iniciais\n-- ServerScriptService/ → Scripts do servidor\n\n-- Exemplo de GameManager (ServerScript)\nlocal GameManager = {}\nlocal ReplicatedStorage = game:GetService(\"ReplicatedStorage\")\nlocal Players = game:GetService(\"Players\")\n\nlocal ROUND_TIME = 120\nlocal gameRunning = false\n\nfunction GameManager.startRound()\n    gameRunning = true\n    -- lógica do round\nend\n\nreturn GameManager",
+            "id": "combat",
+            "title": "Sistema de Combate",
+            "content": "Sistema de combate completo com cooldown, dano server-side e comunicação cliente-servidor.",
+            "code": "-- LocalScript: input do jogador\nlocal UIS = game:GetService(\"UserInputService\")\nlocal RE  = game.ReplicatedStorage.Remotes.Atacar\nlocal cooldown = false\n\nUIS.InputBegan:Connect(function(input, processed)\n    if processed or cooldown then return end\n    if input.UserInputType == Enum.UserInputType.MouseButton1 then\n        cooldown = true\n        RE:FireServer()\n        task.delay(0.5, function() cooldown = false end)\n    end\nend)\n\n-- Script: processar no servidor\nRE.OnServerEvent:Connect(function(player)\n    local char = player.Character\n    if not char then return end\n    local hrp = char:FindFirstChild(\"HumanoidRootPart\")\n    if not hrp then return end\n\n    for _, p in ipairs(game.Players:GetPlayers()) do\n        if p ~= player and p.Character then\n            local tHRP = p.Character:FindFirstChild(\"HumanoidRootPart\")\n            local dist = tHRP and (hrp.Position - tHRP.Position).Magnitude\n            if dist and dist <= 8 then\n                local hum = p.Character:FindFirstChild(\"Humanoid\")\n                if hum then hum:TakeDamage(25) end\n            end\n        end\n    end\nend)",
             "challenge": {
               "type": "multiple",
-              "question": "Onde devem ficar os Scripts principais do servidor?",
-              "options": ["Workspace", "StarterGui", "ServerScriptService", "StarterPack"],
-              "answer": 2,
-              "explanation": "ServerScriptService é o lugar seguro e recomendado para Scripts do servidor."
+              "question": "Por que o dano deve ser aplicado no servidor?",
+              "options": [
+                "O servidor é mais rápido",
+                "Para evitar que exploiters manipulem o dano",
+                "LocalScripts não podem acessar Humanoid",
+                "Limitação técnica do Roblox"
+              ],
+              "answer": 1,
+              "explanation": "Nunca confie no cliente. Validar e aplicar dano no servidor evita que exploiters aumentem valores ou removam cooldowns."
+            }
+          },
+          {
+            "id": "leaderstats",
+            "title": "Leaderstats e Ranking",
+            "content": "<b>Leaderstats</b> é a forma padrão de mostrar pontuações no leaderboard do Roblox. Deve ser criada no servidor com nome exato.",
+            "code": "local Players = game:GetService(\"Players\")\nlocal DSS = game:GetService(\"DataStoreService\")\nlocal db = DSS:GetDataStore(\"Stats_v1\")\n\nPlayers.PlayerAdded:Connect(function(player)\n    -- Pasta DEVE se chamar 'leaderstats'\n    local stats = Instance.new(\"Folder\")\n    stats.Name = \"leaderstats\"\n    stats.Parent = player\n\n    local moedas = Instance.new(\"IntValue\")\n    moedas.Name = \"Moedas\"\n    moedas.Value = 0\n    moedas.Parent = stats\n\n    local kills = Instance.new(\"IntValue\")\n    kills.Name = \"Kills\"\n    kills.Value = 0\n    kills.Parent = stats\n\n    -- Carregar dados salvos\n    local ok, saved = pcall(db.GetAsync, db, player.UserId)\n    if ok and saved then\n        moedas.Value = saved.moedas or 0\n        kills.Value  = saved.kills  or 0\n    end\nend)",
+            "challenge": {
+              "type": "fill",
+              "question": "Como deve se chamar a pasta que o Roblox exibe no placar?",
+              "answer": "leaderstats",
+              "explanation": "A pasta precisa se chamar exatamente 'leaderstats' (minúsculas) para aparecer no leaderboard."
             }
           }
         ]
@@ -136,44 +314,130 @@
           {
             "id": "what-exploits",
             "title": "O que são Exploits?",
-            "content": "Exploits são scripts Luau que rodam em um executor externo (como Synapse X, KRNL, Fluxus). Eles têm acesso a funções especiais não disponíveis em scripts normais.<br><br>São usados para: estudar como jogos funcionam, testar segurança, criar ferramentas de debug.",
-            "code": "-- Executor dá acesso a funções especiais:\n-- getgenv()    → environment global do jogo\n-- getrenv()    → environment do Roblox\n-- getrawmetatable() → metatabela de qualquer objeto\n-- hookfunction()    → substituir funções\n-- firetouchinterest() → simular toques\n-- fireclickdetector() → simular cliques\n\n-- Exemplo educativo: listar todos os jogadores\nfor _, player in pairs(game.Players:GetPlayers()) do\n    print(player.Name, player.UserId)\nend\n\n-- Ver serviços do jogo\nfor _, service in pairs(game:GetChildren()) do\n    print(service.Name, service.ClassName)\nend",
+            "content": "Exploits são scripts que rodam em executores externos. Estudar como funcionam ajuda a entender segurança e criar proteções eficazes.",
+            "code": "-- Funções exclusivas de executores:\n-- getgenv()           → environment global\n-- getrenv()           → environment do engine\n-- getrawmetatable()   → metatabela de objetos\n-- hookfunction()      → substituir funções\n-- firetouchinterest() → simular toque físico\n\n-- Exemplo: listar todos os jogadores\nfor _, p in pairs(game.Players:GetPlayers()) do\n    print(p.Name, p.UserId)\nend\n\n-- Ver estrutura do jogo\nfor _, svc in pairs(game:GetChildren()) do\n    print(svc.Name, svc.ClassName)\nend\n\n-- Ver RemoteEvents do jogo\nfor _, v in pairs(game.ReplicatedStorage:GetDescendants()) do\n    if v:IsA(\"RemoteEvent\") then\n        print(\"[Remote]\", v:GetFullName())\n    end\nend",
             "challenge": {
               "type": "multiple",
-              "question": "O que um exploit executor fornece que scripts normais não têm?",
+              "question": "O que estudar exploits ajuda a criar?",
               "options": [
-                "Mais velocidade de processamento",
-                "Funções especiais como getrawmetatable()",
-                "Conexão mais rápida com servidores",
+                "Scripts mais bonitos",
+                "Proteções e sistemas de segurança (anti-cheat)",
+                "Jogos mais rápidos",
                 "Gráficos melhorados"
               ],
               "answer": 1,
-              "explanation": "Executors expõem funções de baixo nível como getrawmetatable(), hookfunction() e outras."
+              "explanation": "Entender como ataques funcionam é o primeiro passo para criar defesas eficazes."
             }
           },
           {
             "id": "script-structure",
             "title": "Estrutura de Scripts",
-            "content": "Scripts de exploit bem feitos seguem uma estrutura organizada com verificações de segurança, variáveis no topo e funções modulares.",
-            "code": "-- Estrutura de um script bem organizado\n\n-- 1. SERVIÇOS\nlocal Players = game:GetService(\"Players\")\nlocal RunService = game:GetService(\"RunService\")\nlocal UserInputService = game:GetService(\"UserInputService\")\n\n-- 2. PLAYER VARS\nlocal lp = Players.LocalPlayer\nlocal char = lp.Character or lp.CharacterAdded:Wait()\nlocal hrp = char:WaitForChild(\"HumanoidRootPart\")\nlocal hum = char:WaitForChild(\"Humanoid\")\n\n-- 3. CONFIGURAÇÕES\nlocal Config = {\n    WalkSpeed = 32,\n    JumpPower = 100,\n    FlySpeed = 50\n}\n\n-- 4. FUNÇÕES\nlocal function setSpeed(speed)\n    if hum then\n        hum.WalkSpeed = speed\n    end\nend\n\n-- 5. INICIALIZAÇÃO\nsetSpeed(Config.WalkSpeed)\nprint(\"[Script] Carregado com sucesso!\")",
+            "content": "Scripts bem organizados são mais fáceis de manter e expandir. Separar serviços, variáveis e funções em seções claras é fundamental.",
+            "code": "-- 1. SERVIÇOS\nlocal Players    = game:GetService(\"Players\")\nlocal RunService = game:GetService(\"RunService\")\nlocal UIS        = game:GetService(\"UserInputService\")\n\n-- 2. PLAYER REFS\nlocal lp   = Players.LocalPlayer\nlocal char = lp.Character or lp.CharacterAdded:Wait()\nlocal hrp  = char:WaitForChild(\"HumanoidRootPart\")\nlocal hum  = char:WaitForChild(\"Humanoid\")\n\n-- Atualizar ao respawnar\nlp.CharacterAdded:Connect(function(newChar)\n    char = newChar\n    hrp  = newChar:WaitForChild(\"HumanoidRootPart\")\n    hum  = newChar:WaitForChild(\"Humanoid\")\nend)\n\n-- 3. CONFIGURAÇÕES\nlocal Settings = {\n    WalkSpeed = 32,\n    FlySpeed  = 40,\n    ESP       = false\n}\n\n-- 4. ESTADO\nlocal State = {\n    flying      = false,\n    connections = {} -- guardar para limpar depois\n}\n\nprint(\"[Script] Carregado!\")",
             "challenge": {
               "type": "fill",
-              "question": "Como obter o personagem do LocalPlayer com segurança?",
-              "answer": "lp.Character or lp.CharacterAdded:Wait()",
-              "explanation": "Essa linha garante que pegamos o personagem mesmo se ele ainda não carregou."
+              "question": "Por que guardamos conexões em uma tabela State?",
+              "answer": "Disconnect",
+              "explanation": "Guardar conexões permite chamar :Disconnect() nelas, evitando memory leaks e bugs após respawn."
             }
           },
           {
             "id": "manipulation",
-            "title": "Manipulação de Propriedades",
-            "content": "Exploits podem modificar propriedades do personagem e do jogo que normalmente são protegidas. Entender isso ajuda a criar proteções.",
-            "code": "-- Modificar WalkSpeed (educativo)\nlocal hum = game.Players.LocalPlayer.Character.Humanoid\nhum.WalkSpeed = 50  -- padrão é 16\n\n-- Teleporte\nlocal hrp = game.Players.LocalPlayer.Character.HumanoidRootPart\nhrp.CFrame = CFrame.new(0, 100, 0) -- teleporta para posição\n\n-- Ver partes do mapa\nfor _, part in pairs(workspace:GetDescendants()) do\n    if part:IsA(\"BasePart\") then\n        -- ver todas as partes físicas\n        print(part.Name, part.Position)\n    end\nend\n\n-- Detectar RemoteEvents do jogo\nfor _, v in pairs(game.ReplicatedStorage:GetDescendants()) do\n    if v:IsA(\"RemoteEvent\") or v:IsA(\"RemoteFunction\") then\n        print(\"[Remote]\", v:GetFullName())\n    end\nend",
+            "title": "Manipulação de Personagem",
+            "content": "Modificar propriedades do personagem localmente é o básico de scripts. Entender isso é essencial para criar anti-cheats eficazes.",
+            "code": "-- WalkSpeed e JumpPower\nhum.WalkSpeed = 50  -- padrão: 16\nhum.JumpPower = 100 -- padrão: 50\n\n-- Manter velocidade (anti-reset do servidor)\nlocal conn = RunService.Heartbeat:Connect(function()\n    if hum and hum.WalkSpeed ~= 50 then\n        hum.WalkSpeed = 50\n    end\nend)\n\n-- Teleporte simples\nhrp.CFrame = CFrame.new(0, 100, 0)\n\n-- Teleporte para jogador\nlocal function teleportTo(playerName)\n    local target = Players:FindFirstChild(playerName)\n    if target and target.Character then\n        local tHRP = target.Character:FindFirstChild(\"HumanoidRootPart\")\n        if tHRP then\n            hrp.CFrame = tHRP.CFrame + Vector3.new(3, 0, 0)\n        end\n    end\nend",
             "challenge": {
               "type": "multiple",
-              "question": "Qual é o WalkSpeed padrão de um personagem no Roblox?",
+              "question": "Qual é o WalkSpeed padrão do personagem Roblox?",
               "options": ["8", "16", "32", "50"],
               "answer": 1,
-              "explanation": "O WalkSpeed padrão é 16. Valores maiores fazem o personagem correr mais rápido."
+              "explanation": "WalkSpeed padrão é 16. Anti-cheats monitoram valores acima de ~24 como suspeitos."
+            }
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "title": "Recursos Visuais",
+        "icon": "👁️",
+        "lessons": [
+          {
+            "id": "esp",
+            "title": "ESP — Extra Sensory Perception",
+            "content": "ESP cria visuais sobre jogadores usando <b>Drawing API</b> ou <b>Highlight</b>. Entender isso ajuda a criar contra-medidas.",
+            "code": "-- Método: Highlight Instance\nlocal function addHighlight(character, color)\n    local h = Instance.new(\"Highlight\")\n    h.Name = \"ESPHighlight\"\n    h.FillColor = color\n    h.OutlineColor = Color3.new(1,1,1)\n    h.FillTransparency = 0.5\n    h.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop\n    h.Parent = character\nend\n\n-- Aplicar em todos os jogadores\nfor _, p in ipairs(Players:GetPlayers()) do\n    if p ~= lp and p.Character then\n        addHighlight(p.Character, Color3.fromRGB(255, 50, 50))\n    end\nend\n\n-- Também aplicar em quem entrar\nPlayers.PlayerAdded:Connect(function(p)\n    p.CharacterAdded:Connect(function(char)\n        task.wait(0.5)\n        addHighlight(char, Color3.fromRGB(255, 50, 50))\n    end)\nend)",
+            "challenge": {
+              "type": "multiple",
+              "question": "O que HighlightDepthMode.AlwaysOnTop faz?",
+              "options": [
+                "Aumenta o brilho do highlight",
+                "Faz o highlight aparecer através de paredes",
+                "Move o objeto para cima",
+                "Aumenta a transparência"
+              ],
+              "answer": 1,
+              "explanation": "AlwaysOnTop renderiza o Highlight na frente de tudo, fazendo jogadores serem visíveis atrás de paredes."
+            }
+          },
+          {
+            "id": "fly",
+            "title": "Fly Script",
+            "content": "O sistema de voo modifica a física do personagem com BodyVelocity. Entender isso é base para criar verificações anti-cheat de posição.",
+            "code": "local flying = false\nlocal bv, bg\n\nlocal function startFly()\n    local char = lp.Character\n    if not char then return end\n    local hrp = char.HumanoidRootPart\n\n    char.Humanoid.PlatformStand = true\n\n    bv = Instance.new(\"BodyVelocity\")\n    bv.Velocity = Vector3.zero\n    bv.MaxForce = Vector3.new(1e5, 1e5, 1e5)\n    bv.Parent = hrp\n\n    bg = Instance.new(\"BodyAngularVelocity\")\n    bg.AngularVelocity = Vector3.zero\n    bg.MaxTorque = Vector3.new(1e5, 1e5, 1e5)\n    bg.Parent = hrp\n\n    flying = true\nend\n\nlocal function stopFly()\n    if bv then bv:Destroy() end\n    if bg then bg:Destroy() end\n    if lp.Character then\n        lp.Character.Humanoid.PlatformStand = false\n    end\n    flying = false\nend\n\nUIS.InputBegan:Connect(function(k)\n    if k.KeyCode == Enum.KeyCode.F then\n        if flying then stopFly() else startFly() end\n    end\nend)",
+            "challenge": {
+              "type": "multiple",
+              "question": "Por que usamos PlatformStand = true ao voar?",
+              "options": [
+                "Para aumentar velocidade",
+                "Para desativar o controle padrão do Humanoid",
+                "Para tornar o personagem invulnerável",
+                "Para ativar animações de voo"
+              ],
+              "answer": 1,
+              "explanation": "PlatformStand=true desativa o sistema de movimento do Humanoid, dando controle total ao BodyVelocity."
+            }
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "title": "Segurança e Proteção",
+        "icon": "🛡️",
+        "lessons": [
+          {
+            "id": "anticheat",
+            "title": "Como Funcionam Anti-Cheats",
+            "content": "Entender como anti-cheats detectam cheaters é fundamental para criar proteções robustas em seus jogos.",
+            "code": "-- Técnicas de anti-cheat no servidor:\n\n-- 1. VERIFICAÇÃO DE VELOCIDADE\nRunService.Heartbeat:Connect(function()\n    for _, player in ipairs(Players:GetPlayers()) do\n        local char = player.Character\n        if not char then continue end\n        local hrp = char:FindFirstChild(\"HumanoidRootPart\")\n        local hum = char:FindFirstChild(\"Humanoid\")\n        if not hrp or not hum then continue end\n\n        local speed = hrp.AssemblyLinearVelocity.Magnitude\n        local maxOk = hum.WalkSpeed * 1.5 + 5\n        if speed > maxOk then\n            warn(player.Name .. \" vel suspeita: \" .. math.round(speed))\n        end\n    end\nend)\n\n-- 2. RATE LIMIT DE REMOTES\nlocal callCount = {}\nlocal RE = game.ReplicatedStorage.Remotes.Atacar\nRE.OnServerEvent:Connect(function(player)\n    local uid = player.UserId\n    callCount[uid] = (callCount[uid] or 0) + 1\n    task.delay(1, function()\n        callCount[uid] = math.max(0, (callCount[uid] or 1) - 1)\n    end)\n    if callCount[uid] > 10 then\n        warn(player.Name .. \" rate limit!\")\n        return -- ignorar o request\n    end\n    -- processar normalmente\nend)",
+            "challenge": {
+              "type": "multiple",
+              "question": "Por que verificar velocidade no servidor e não no cliente?",
+              "options": [
+                "O servidor é mais rápido",
+                "Scripts rodam no cliente e podem ignorar verificações locais",
+                "Limitação técnica",
+                "Para economizar performance"
+              ],
+              "answer": 1,
+              "explanation": "Scripts modificam o cliente. Qualquer verificação client-side pode ser bypassada. Só o servidor é confiável."
+            }
+          },
+          {
+            "id": "obfuscation",
+            "title": "Ofuscação de Scripts",
+            "content": "Ofuscação dificulta a leitura do código mas nunca é proteção total. Código que roda sempre pode ser analisado.",
+            "code": "-- Técnicas básicas de ofuscação:\n\n-- 1. Nomes sem sentido\nlocal _0x1a = game:GetService(\"Players\")\nlocal _0x2b = _0x1a.LocalPlayer\n\n-- 2. Strings como bytes\nlocal function decode(bytes)\n    local r = \"\"\n    for _, b in ipairs(bytes) do r ..= string.char(b) end\n    return r\nend\n-- \"print\" = {112,114,105,110,116}\n\n-- 3. Goto para confundir fluxo\nfor i = 1, 10 do\n    if i % 2 == 0 then goto continue end\n    print(i) -- só ímpares\n    ::continue::\nend\n\n-- 4. Funções em tabela\nlocal ops = {\n    [1] = function(a,b) return a+b end,\n    [2] = function(a,b) return a*b end,\n}\nprint(ops[1](5, 3)) -- 8\n\n-- Ofuscação profissional usa Prometheus, Luraph.\n-- Nunca protege contra alguém determinado,\n-- só aumenta o tempo necessário.",
+            "challenge": {
+              "type": "multiple",
+              "question": "O que a ofuscação realmente garante?",
+              "options": [
+                "Proteção total contra cópia",
+                "Apenas aumenta o esforço para entender o código",
+                "Torna o script mais rápido",
+                "Impede execução em alguns executores"
+              ],
+              "answer": 1,
+              "explanation": "Ofuscação nunca é proteção completa. Código que executa pode sempre ser analisado. Ela apenas aumenta a dificuldade."
             }
           }
         ]
