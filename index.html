@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aprenda Luau</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- PARTÍCULAS DE FUNDO -->
+<div id="particles"></div>
+
+<!-- SCANLINES -->
+<div class="scanlines"></div>
+
+<!-- APP CONTAINER -->
+<div id="app">
+
+  <!-- ======== TELA 1: INICIAL ======== -->
+  <div id="screen-home" class="screen active">
+    <div class="home-content">
+      <div class="logo-area">
+        <div class="logo-icon">
+          <svg viewBox="0 0 60 60" fill="none">
+            <polygon points="30,4 56,18 56,42 30,56 4,42 4,18" stroke="url(#hexGrad)" stroke-width="2" fill="none"/>
+            <text x="50%" y="55%" text-anchor="middle" dominant-baseline="middle" font-family="JetBrains Mono" font-size="18" font-weight="700" fill="url(#hexGrad)">&lt;/&gt;</text>
+            <defs>
+              <linearGradient id="hexGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#4FC3F7"/>
+                <stop offset="50%" stop-color="#7C4DFF"/>
+                <stop offset="100%" stop-color="#FF1744"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <h1 class="home-title">Aprenda<br><span class="gradient-text">Luau</span></h1>
+        <p class="home-sub">A linguagem do Roblox. Do zero ao mestre.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feat-card"><span class="feat-icon">⚡</span><span>Fases progressivas</span></div>
+        <div class="feat-card"><span class="feat-icon">🎯</span><span>Desafios práticos</span></div>
+        <div class="feat-card"><span class="feat-icon">🔥</span><span>Streak diário</span></div>
+        <div class="feat-card"><span class="feat-icon">🏆</span><span>Sistema de XP</span></div>
+      </div>
+
+      <button class="btn-primary pulse-btn" onclick="App.go('screen-level')">
+        <span>COMEÇAR</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </button>
+
+      <div id="progress-badge" class="progress-badge hidden">
+        <span>⚡</span> Continuar progresso
+        <button class="btn-continue" onclick="App.continueProgress()">Retomar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== TELA 2: NÍVEL ======== -->
+  <div id="screen-level" class="screen">
+    <div class="screen-inner">
+      <button class="btn-back" onclick="App.go('screen-home')">← Voltar</button>
+      <div class="question-header">
+        <div class="question-num">01 / 03</div>
+        <h2>Qual é o seu nível?</h2>
+        <p>Escolha seu ponto de partida</p>
+      </div>
+      <div class="choice-grid">
+        <div class="choice-card" onclick="App.setLevel('basico')">
+          <div class="choice-icon">🌱</div>
+          <h3>Básico</h3>
+          <p>Nunca programei ou estou começando do zero</p>
+          <div class="choice-glow"></div>
+        </div>
+        <div class="choice-card" onclick="App.setLevel('avancado')">
+          <div class="choice-icon">⚡</div>
+          <h3>Avançado</h3>
+          <p>Conheço os fundamentos e quero ir além</p>
+          <div class="choice-glow"></div>
+        </div>
+        <div class="choice-card" onclick="App.setLevel('mestre')">
+          <div class="choice-icon">👑</div>
+          <h3>Mestre</h3>
+          <p>Tenho experiência sólida com Luau</p>
+          <div class="choice-glow"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== TELA 3: MESTRE (GUI CHOICE) ======== -->
+  <div id="screen-master" class="screen">
+    <div class="screen-inner">
+      <button class="btn-back" onclick="App.go('screen-level')">← Voltar</button>
+      <div class="question-header">
+        <div class="question-num">02 / 03</div>
+        <h2>Como você quer criar sua UI?</h2>
+        <p>Escolha sua abordagem de desenvolvimento</p>
+      </div>
+      <div class="choice-grid">
+        <div class="choice-card" onclick="App.setUiChoice('library')">
+          <div class="choice-icon">📦</div>
+          <h3>Usar UI Pronta</h3>
+          <p>Usar bibliotecas como WindUI, Orion, Rayfield</p>
+          <div class="choice-glow"></div>
+        </div>
+        <div class="choice-card" onclick="App.setUiChoice('custom')">
+          <div class="choice-icon">🎨</div>
+          <h3>Criar própria GUI</h3>
+          <p>Construir do zero com Instance.new e TweenService</p>
+          <div class="choice-glow"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== TELA 4: OBJETIVO ======== -->
+  <div id="screen-goal" class="screen">
+    <div class="screen-inner">
+      <button class="btn-back" id="goal-back-btn">← Voltar</button>
+      <div class="question-header">
+        <div class="question-num" id="goal-step-num">02 / 03</div>
+        <h2>Para que você quer aprender Luau?</h2>
+        <p>Isso define seu caminho de aprendizado</p>
+      </div>
+      <div class="choice-grid">
+        <div class="choice-card" onclick="App.setGoal('studio')">
+          <div class="choice-icon">🎮</div>
+          <h3>Roblox Studio</h3>
+          <p>Criar jogos, sistemas e mecânicas no Roblox</p>
+          <div class="choice-glow"></div>
+        </div>
+        <div class="choice-card choice-exploit" onclick="App.setGoal('exploit')">
+          <div class="choice-icon">🔓</div>
+          <h3>Exploit</h3>
+          <p>Entender exploits para fins educativos</p>
+          <div class="choice-badge">18+</div>
+          <div class="choice-glow red"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== TELA 5: AVISO EXPLOIT ======== -->
+  <div id="screen-warning" class="screen">
+    <div class="screen-inner">
+      <div class="warning-box">
+        <div class="warning-icon">⚠️</div>
+        <h2 class="warning-title">AVISO IMPORTANTE</h2>
+        <div class="warning-divider"></div>
+        <p class="warning-text">
+          Este conteúdo é <strong>apenas para fins educativos</strong>.<br><br>
+          O conhecimento sobre exploits é apresentado com o objetivo de entender como sistemas funcionam e como se proteger deles.<br><br>
+          <strong>Não nos responsabilizamos</strong> por qualquer dano à sua conta, ban, ou consequências decorrentes do uso indevido dessas informações.
+        </p>
+        <div class="warning-checkbox">
+          <label>
+            <input type="checkbox" id="warning-check" onchange="App.toggleWarningBtn()" />
+            <span>Entendo que este conteúdo é apenas educativo</span>
+          </label>
+        </div>
+        <button class="btn-primary" id="btn-confirm-warning" disabled onclick="App.confirmWarning()">
+          <span>CONFIRMAR E CONTINUAR</span>
+        </button>
+        <button class="btn-ghost" onclick="App.go('screen-goal')">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== TELA 6: MAPA DE FASES ======== -->
+  <div id="screen-map" class="screen">
+    <div class="screen-inner map-screen">
+      <!-- Header com stats -->
+      <div class="stats-bar">
+        <div class="stat-item">
+          <span class="stat-icon">⚡</span>
+          <div>
+            <div class="stat-label">XP</div>
+            <div class="stat-value" id="stat-xp">0</div>
+          </div>
+        </div>
+        <div class="stat-item">
+          <span class="stat-icon">🔥</span>
+          <div>
+            <div class="stat-label">Streak</div>
+            <div class="stat-value" id="stat-streak">0</div>
+          </div>
+        </div>
+        <div class="stat-item">
+          <span class="stat-icon">🏆</span>
+          <div>
+            <div class="stat-label">Nível</div>
+            <div class="stat-value" id="stat-level">1</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- XP Bar -->
+      <div class="xp-bar-wrap">
+        <div class="xp-bar-track">
+          <div class="xp-bar-fill" id="xp-bar-fill"></div>
+        </div>
+        <span class="xp-bar-text" id="xp-bar-text">0 / 100 XP</span>
+      </div>
+
+      <h2 class="map-title" id="map-title">Caminho: Roblox Studio</h2>
+      <div id="phases-container" class="phases-container"></div>
+    </div>
+  </div>
+
+  <!-- ======== TELA 7: AULA ======== -->
+  <div id="screen-lesson" class="screen">
+    <div class="screen-inner lesson-screen">
+      <div class="lesson-header">
+        <button class="btn-back" onclick="App.go('screen-map')">✕</button>
+        <div class="lesson-progress-wrap">
+          <div class="lesson-progress-bar">
+            <div class="lesson-progress-fill" id="lesson-progress-fill"></div>
+          </div>
+        </div>
+        <div class="lesson-lives" id="lesson-lives">❤️❤️❤️</div>
+      </div>
+
+      <div id="lesson-content" class="lesson-content"></div>
+    </div>
+  </div>
+
+  <!-- ======== TELA 8: VITÓRIA ======== -->
+  <div id="screen-victory" class="screen">
+    <div class="screen-inner victory-screen">
+      <div class="victory-content">
+        <div class="victory-stars">
+          <span class="star s1">⭐</span>
+          <span class="star s2">⭐</span>
+          <span class="star s3">⭐</span>
+        </div>
+        <h2 class="victory-title">FASE COMPLETA!</h2>
+        <div class="victory-xp" id="victory-xp">+50 XP</div>
+        <div class="victory-stats">
+          <div class="v-stat"><span class="v-stat-num" id="v-correct">0</span><span class="v-stat-label">Acertos</span></div>
+          <div class="v-stat"><span class="v-stat-num" id="v-accuracy">0%</span><span class="v-stat-label">Precisão</span></div>
+        </div>
+        <button class="btn-primary" onclick="App.go('screen-map')">
+          <span>CONTINUAR</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /app -->
+
+<!-- FEEDBACK OVERLAY -->
+<div id="feedback-overlay" class="feedback-overlay hidden">
+  <div id="feedback-inner" class="feedback-inner"></div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="toast hidden"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

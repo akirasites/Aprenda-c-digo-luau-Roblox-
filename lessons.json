@@ -1,0 +1,183 @@
+{
+  "studio": {
+    "phases": [
+      {
+        "id": 1,
+        "title": "Fundamentos",
+        "icon": "⚡",
+        "lessons": [
+          {
+            "id": "scripts",
+            "title": "Scripts no Roblox",
+            "content": "No Roblox Studio existem 3 tipos de script:<br><br><b>Script</b> — roda no servidor. Controla lógica do jogo, dados, física.<br><b>LocalScript</b> — roda no cliente (jogador). Controla UI, input, câmera.<br><b>ModuleScript</b> — biblioteca reutilizável. Importado via <code>require()</code>.",
+            "code": "-- Script (server)\nlocal Players = game:GetService(\"Players\")\nPlayers.PlayerAdded:Connect(function(player)\n    print(player.Name .. \" entrou no jogo!\")\nend)\n\n-- LocalScript (client)\nlocal player = game.Players.LocalPlayer\nprint(\"Olá, \" .. player.Name)\n\n-- ModuleScript\nlocal Modulo = {}\nfunction Modulo.saudacao(nome)\n    return \"Olá, \" .. nome\nend\nreturn Modulo",
+            "challenge": {
+              "type": "multiple",
+              "question": "Qual tipo de script roda apenas no computador do jogador?",
+              "options": ["Script", "LocalScript", "ModuleScript", "ServerScript"],
+              "answer": 1,
+              "explanation": "LocalScript roda no cliente (dispositivo do jogador), usado para UI e input."
+            }
+          },
+          {
+            "id": "variables",
+            "title": "Variáveis",
+            "content": "Variáveis guardam valores. Em Luau usamos <code>local</code> para variáveis locais (preferido) ou sem <code>local</code> para globais (evite!).<br><br>Tipos básicos: <b>number</b>, <b>string</b>, <b>boolean</b>, <b>nil</b>.",
+            "code": "-- Declarando variáveis\nlocal nome = \"Steve\"        -- string\nlocal idade = 16            -- number\nlocal ativo = true          -- boolean\nlocal vazio = nil           -- nil (sem valor)\n\n-- Concatenação de strings\nlocal frase = \"Olá, \" .. nome .. \"! Você tem \" .. idade .. \" anos.\"\nprint(frase) -- Olá, Steve! Você tem 16 anos.\n\n-- Operações numéricas\nlocal soma = 10 + 5     -- 15\nlocal resto = 10 % 3    -- 1\nlocal potencia = 2^8    -- 256",
+            "challenge": {
+              "type": "fill",
+              "question": "Qual é o resultado de: <code>local x = 5<br>print(x + 2)</code>",
+              "answer": "7",
+              "explanation": "x vale 5, e 5 + 2 = 7."
+            }
+          },
+          {
+            "id": "functions",
+            "title": "Funções",
+            "content": "Funções são blocos de código reutilizáveis. Podem receber <b>parâmetros</b> e retornar <b>valores</b>.",
+            "code": "-- Função simples\nlocal function saudar(nome)\n    print(\"Olá, \" .. nome .. \"!\")\nend\nsaudar(\"Roblox\") -- Olá, Roblox!\n\n-- Função com retorno\nlocal function somar(a, b)\n    return a + b\nend\nlocal resultado = somar(3, 7)\nprint(resultado) -- 10\n\n-- Função anônima (lambda)\nlocal multiplicar = function(a, b)\n    return a * b\nend\nprint(multiplicar(4, 5)) -- 20",
+            "challenge": {
+              "type": "fix",
+              "question": "Corrija o erro neste código:",
+              "broken": "local function dobrar(n)\n    return n * 2\nend\nprint(dobrar) -- faltando algo!",
+              "answer": "dobrar(5)",
+              "explanation": "Precisa chamar a função com um argumento: dobrar(5)"
+            }
+          },
+          {
+            "id": "events",
+            "title": "Eventos",
+            "content": "Eventos permitem reagir a ações do jogo. Usamos <code>:Connect()</code> para escutar eventos.",
+            "code": "-- Evento de clique em botão GUI\nlocal botao = script.Parent -- o botão\nbotao.MouseButton1Click:Connect(function()\n    print(\"Botão clicado!\")\nend)\n\n-- Evento de toque (mobile)\nbotao.TouchTap:Connect(function()\n    print(\"Tela tocada!\")\nend)\n\n-- Evento com parâmetros\nlocal Players = game:GetService(\"Players\")\nPlayers.PlayerAdded:Connect(function(player)\n    print(player.Name .. \" entrou!\")\n    player.CharacterAdded:Connect(function(char)\n        print(\"Personagem carregado!\")\n    end)\nend)",
+            "challenge": {
+              "type": "multiple",
+              "question": "Qual método usamos para escutar um evento no Roblox?",
+              "options": [":Listen()", ":Connect()", ":Subscribe()", ":On()"],
+              "answer": 1,
+              "explanation": ":Connect() é o método padrão para conectar funções a eventos no Roblox."
+            }
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "title": "Intermediário",
+        "icon": "🔥",
+        "lessons": [
+          {
+            "id": "remotes",
+            "title": "RemoteEvent & RemoteFunction",
+            "content": "Para comunicação entre <b>servidor</b> e <b>cliente</b> usamos Remotes. Ficam na pasta <code>ReplicatedStorage</code>.<br><br><b>RemoteEvent</b> — comunicação unidirecional (dispara e esquece)<br><b>RemoteFunction</b> — comunicação bidirecional (espera resposta)",
+            "code": "-- RemoteEvent: Server → Client\n-- No Script (servidor):\nlocal RE = game.ReplicatedStorage.MeuEvento\nRE:FireClient(player, \"mensagem\", 100)\n\n-- No LocalScript (cliente):\nRE.OnClientEvent:Connect(function(msg, valor)\n    print(msg, valor)\nend)\n\n-- RemoteFunction: Client → Server (com retorno)\n-- No LocalScript:\nlocal RF = game.ReplicatedStorage.MinhaFuncao\nlocal resultado = RF:InvokeServer(\"dados\")\nprint(resultado)\n\n-- No Script:\nRF.OnServerInvoke = function(player, dados)\n    return \"Recebi: \" .. dados\nend",
+            "challenge": {
+              "type": "multiple",
+              "question": "Onde devem ficar RemoteEvents e RemoteFunctions?",
+              "options": ["ServerStorage", "Workspace", "ReplicatedStorage", "StarterGui"],
+              "answer": 2,
+              "explanation": "ReplicatedStorage é acessível tanto pelo servidor quanto pelo cliente."
+            }
+          },
+          {
+            "id": "values",
+            "title": "Values (IntValue, StringValue...)",
+            "content": "Values são objetos que guardam dados simples e podem ser replicados automaticamente entre servidor e clientes.",
+            "code": "-- Criando uma IntValue\nlocal moedas = Instance.new(\"IntValue\")\nmoedas.Name = \"Moedas\"\nmoedas.Value = 0\nmoedas.Parent = player -- dentro do jogador\n\n-- Lendo o valor\nprint(player.Moedas.Value) -- 0\n\n-- Alterando\nplayer.Moedas.Value = player.Moedas.Value + 50\n\n-- Detectando mudanças\nplayer.Moedas.Changed:Connect(function(novoValor)\n    print(\"Moedas agora: \" .. novoValor)\nend)\n\n-- Tipos disponíveis:\n-- IntValue, NumberValue, StringValue,\n-- BoolValue, Vector3Value, CFrameValue",
+            "challenge": {
+              "type": "fill",
+              "question": "Qual evento detecta quando um Value muda?",
+              "answer": "Changed",
+              "explanation": "O evento .Changed dispara toda vez que o valor é alterado."
+            }
+          },
+          {
+            "id": "gui",
+            "title": "GUI no Roblox",
+            "content": "GUI (Interface Gráfica) é criada com ScreenGui dentro de StarterGui. Os componentes principais são Frame, TextLabel, TextButton e ImageLabel.",
+            "code": "-- Criando GUI via código\nlocal Players = game:GetService(\"Players\")\nlocal player = Players.LocalPlayer\nlocal playerGui = player:WaitForChild(\"PlayerGui\")\n\nlocal screenGui = Instance.new(\"ScreenGui\")\nscreenGui.Parent = playerGui\n\nlocal frame = Instance.new(\"Frame\")\nframe.Size = UDim2.new(0, 200, 0, 100)\nframe.Position = UDim2.new(0.5, -100, 0.5, -50)\nframe.BackgroundColor3 = Color3.fromRGB(30, 30, 50)\nframe.Parent = screenGui\n\nlocal label = Instance.new(\"TextLabel\")\nlabel.Text = \"Olá, Roblox!\"\nlabel.Size = UDim2.new(1, 0, 1, 0)\nlabel.TextColor3 = Color3.fromRGB(255, 255, 255)\nlabel.BackgroundTransparency = 1\nlabel.Parent = frame",
+            "challenge": {
+              "type": "multiple",
+              "question": "Onde ficam as GUIs que aparecem para o jogador?",
+              "options": ["Workspace", "ServerStorage", "StarterGui", "ReplicatedStorage"],
+              "answer": 2,
+              "explanation": "StarterGui é copiado para o PlayerGui de cada jogador ao entrar."
+            }
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "title": "Estrutura de Jogo",
+        "icon": "🏆",
+        "lessons": [
+          {
+            "id": "structure",
+            "title": "Estrutura de um Jogo",
+            "content": "Um jogo Roblox bem estruturado segue uma organização clara de pastas e responsabilidades.",
+            "code": "-- Estrutura recomendada:\n-- Workspace/         → mapa, partes físicas\n-- ServerStorage/     → assets do servidor (não replicados)\n-- ReplicatedStorage/ → assets compartilhados\n--   └ Remotes/       → RemoteEvents e Functions\n--   └ Modules/       → ModuleScripts utilitários\n-- StarterGui/        → interfaces do jogador\n-- StarterPlayerScripts/ → LocalScripts iniciais\n-- ServerScriptService/ → Scripts do servidor\n\n-- Exemplo de GameManager (ServerScript)\nlocal GameManager = {}\nlocal ReplicatedStorage = game:GetService(\"ReplicatedStorage\")\nlocal Players = game:GetService(\"Players\")\n\nlocal ROUND_TIME = 120\nlocal gameRunning = false\n\nfunction GameManager.startRound()\n    gameRunning = true\n    -- lógica do round\nend\n\nreturn GameManager",
+            "challenge": {
+              "type": "multiple",
+              "question": "Onde devem ficar os Scripts principais do servidor?",
+              "options": ["Workspace", "StarterGui", "ServerScriptService", "StarterPack"],
+              "answer": 2,
+              "explanation": "ServerScriptService é o lugar seguro e recomendado para Scripts do servidor."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "exploit": {
+    "phases": [
+      {
+        "id": 1,
+        "title": "Conceitos Base",
+        "icon": "🔓",
+        "lessons": [
+          {
+            "id": "what-exploits",
+            "title": "O que são Exploits?",
+            "content": "Exploits são scripts Luau que rodam em um executor externo (como Synapse X, KRNL, Fluxus). Eles têm acesso a funções especiais não disponíveis em scripts normais.<br><br>São usados para: estudar como jogos funcionam, testar segurança, criar ferramentas de debug.",
+            "code": "-- Executor dá acesso a funções especiais:\n-- getgenv()    → environment global do jogo\n-- getrenv()    → environment do Roblox\n-- getrawmetatable() → metatabela de qualquer objeto\n-- hookfunction()    → substituir funções\n-- firetouchinterest() → simular toques\n-- fireclickdetector() → simular cliques\n\n-- Exemplo educativo: listar todos os jogadores\nfor _, player in pairs(game.Players:GetPlayers()) do\n    print(player.Name, player.UserId)\nend\n\n-- Ver serviços do jogo\nfor _, service in pairs(game:GetChildren()) do\n    print(service.Name, service.ClassName)\nend",
+            "challenge": {
+              "type": "multiple",
+              "question": "O que um exploit executor fornece que scripts normais não têm?",
+              "options": [
+                "Mais velocidade de processamento",
+                "Funções especiais como getrawmetatable()",
+                "Conexão mais rápida com servidores",
+                "Gráficos melhorados"
+              ],
+              "answer": 1,
+              "explanation": "Executors expõem funções de baixo nível como getrawmetatable(), hookfunction() e outras."
+            }
+          },
+          {
+            "id": "script-structure",
+            "title": "Estrutura de Scripts",
+            "content": "Scripts de exploit bem feitos seguem uma estrutura organizada com verificações de segurança, variáveis no topo e funções modulares.",
+            "code": "-- Estrutura de um script bem organizado\n\n-- 1. SERVIÇOS\nlocal Players = game:GetService(\"Players\")\nlocal RunService = game:GetService(\"RunService\")\nlocal UserInputService = game:GetService(\"UserInputService\")\n\n-- 2. PLAYER VARS\nlocal lp = Players.LocalPlayer\nlocal char = lp.Character or lp.CharacterAdded:Wait()\nlocal hrp = char:WaitForChild(\"HumanoidRootPart\")\nlocal hum = char:WaitForChild(\"Humanoid\")\n\n-- 3. CONFIGURAÇÕES\nlocal Config = {\n    WalkSpeed = 32,\n    JumpPower = 100,\n    FlySpeed = 50\n}\n\n-- 4. FUNÇÕES\nlocal function setSpeed(speed)\n    if hum then\n        hum.WalkSpeed = speed\n    end\nend\n\n-- 5. INICIALIZAÇÃO\nsetSpeed(Config.WalkSpeed)\nprint(\"[Script] Carregado com sucesso!\")",
+            "challenge": {
+              "type": "fill",
+              "question": "Como obter o personagem do LocalPlayer com segurança?",
+              "answer": "lp.Character or lp.CharacterAdded:Wait()",
+              "explanation": "Essa linha garante que pegamos o personagem mesmo se ele ainda não carregou."
+            }
+          },
+          {
+            "id": "manipulation",
+            "title": "Manipulação de Propriedades",
+            "content": "Exploits podem modificar propriedades do personagem e do jogo que normalmente são protegidas. Entender isso ajuda a criar proteções.",
+            "code": "-- Modificar WalkSpeed (educativo)\nlocal hum = game.Players.LocalPlayer.Character.Humanoid\nhum.WalkSpeed = 50  -- padrão é 16\n\n-- Teleporte\nlocal hrp = game.Players.LocalPlayer.Character.HumanoidRootPart\nhrp.CFrame = CFrame.new(0, 100, 0) -- teleporta para posição\n\n-- Ver partes do mapa\nfor _, part in pairs(workspace:GetDescendants()) do\n    if part:IsA(\"BasePart\") then\n        -- ver todas as partes físicas\n        print(part.Name, part.Position)\n    end\nend\n\n-- Detectar RemoteEvents do jogo\nfor _, v in pairs(game.ReplicatedStorage:GetDescendants()) do\n    if v:IsA(\"RemoteEvent\") or v:IsA(\"RemoteFunction\") then\n        print(\"[Remote]\", v:GetFullName())\n    end\nend",
+            "challenge": {
+              "type": "multiple",
+              "question": "Qual é o WalkSpeed padrão de um personagem no Roblox?",
+              "options": ["8", "16", "32", "50"],
+              "answer": 1,
+              "explanation": "O WalkSpeed padrão é 16. Valores maiores fazem o personagem correr mais rápido."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
